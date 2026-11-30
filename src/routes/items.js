@@ -4,7 +4,7 @@ const store = require('../repositories/itemRepository');
 const router = express.Router();
 
 router.get('/items', (req, res) => {
-  res.json({ items: store.list() });
+  res.json({ items: store.listByStatus(req.query.status) });
 });
 
 router.get('/items/:id', (req, res) => {
