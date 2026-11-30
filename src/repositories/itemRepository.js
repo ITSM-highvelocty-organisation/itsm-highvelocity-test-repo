@@ -5,5 +5,6 @@ const items = [
 
 module.exports = {
   list: () => items.slice(),
+  listByStatus: (status) => (status ? items.filter((item) => item.status === status) : items.slice()),
   find: (id) => items.find((item) => item.id === id) || null,
 };
